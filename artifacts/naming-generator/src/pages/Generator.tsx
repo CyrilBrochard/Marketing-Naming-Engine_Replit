@@ -572,10 +572,12 @@ export default function Generator() {
 
   const getTabNames = (tab: ResultTab): string[] => {
     if (!results) return [];
-    if (tab === "campaignName") return results.campaignName ? [results.campaignName] : [];
-    if (tab === "campaignCode") return results.campaignCode ? [results.campaignCode] : [];
-    if (tab === "assetAcronyms") return results.assetAcronyms;
-    return results.assetFull;
+    let names: string[];
+    if (tab === "campaignName") names = results.campaignName ? [results.campaignName] : [];
+    else if (tab === "campaignCode") names = results.campaignCode ? [results.campaignCode] : [];
+    else if (tab === "assetAcronyms") names = results.assetAcronyms;
+    else names = results.assetFull;
+    return names.map((n) => n.toUpperCase());
   };
 
   const activeNames = getTabNames(activeTab);
@@ -598,8 +600,8 @@ export default function Generator() {
   const tabConfig: { key: ResultTab; label: string; sublabel: string }[] = [
     { key: "campaignName", label: "Campaign Name", sublabel: "≤50 car." },
     { key: "campaignCode", label: "Campaign Code", sublabel: "≤128 car." },
-    { key: "assetAcronyms", label: "Asset Name", sublabel: "Acronymes ≤100" },
-    { key: "assetFull", label: "Asset Name", sublabel: "Complet" },
+    { key: "assetAcronyms", label: "Template Name", sublabel: "Acronymes ≤100" },
+    { key: "assetFull", label: "Template Name", sublabel: "Complet" },
   ];
 
   const combos = useMemo(() => {
